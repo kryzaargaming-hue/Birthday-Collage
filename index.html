@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ LOADING SCREEN ═══════════════════════════════ -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-heart">❤️</div>
+      <p class="loader-text">Preparing something magical for you…</p>
+      <div class="loader-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ CUSTOM CURSOR ═══════════════════════════════ -->
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- ═══════════════════════════════ MUSIC PLAYER ═══════════════════════════════ -->
+  <div id="music-player">
+    <button id="music-btn" title="Toggle Music">
+      <span id="music-icon">🎵</span>
+    </button>
+    <!-- Replace src with your MP3 path, e.g. music/song.mp3 -->
+    <audio id="bg-music" loop>
+      <source src="music/music.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ═══════════════════════════════ HIDDEN HEARTS (Secret Hunt) ═══════════════════════════════ -->
+  <div class="secret-heart" data-id="1" style="top:15%;left:3%">💗</div>
+  <div class="secret-heart" data-id="2" style="top:38%;right:2%">💗</div>
+  <div class="secret-heart" data-id="3" style="top:57%;left:1.5%">💗</div>
+  <div class="secret-heart" data-id="4" style="top:74%;right:3%">💗</div>
+  <div class="secret-heart" data-id="5" style="top:90%;left:2%">💗</div>
+
+  <!-- ═══════════════════════════════ HERO SECTION ═══════════════════════════════ -->
+  <section id="hero">
+    <canvas id="star-canvas"></canvas>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="floating-petals" id="hero-petals"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">✨ A Birthday Story ✨</div>
+      <h1 class="hero-title">Happy Birthday<br /><em>My Love</em> ❤️</h1>
+      <p class="hero-subtitle">
+        Among billions of people in this world, finding you was the most beautiful miracle of my life.<br />
+        Today is all about celebrating the amazing person who fills my world with happiness, laughter, and endless love.
+      </p>
+      <div class="hero-buttons">
+        <button id="begin-btn" class="btn-primary">Begin Our Journey 🌸</button>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ MEMORY JOURNEY ═══════════════════════════════ -->
+  <section id="journey">
+    <div class="section-header reveal">
+      <span class="section-label">My Love</span>
+      <h2>Beautiful Girl in My Life</h2>
+    </div>
+
+    <div class="journey-photo-frame reveal">
+      <img src="images/photo1.png" alt="Our Memory" loading="lazy"
+           onerror="this.parentElement.innerHTML='<div class=\\'journey-photo-placeholder\\'>💗</div>'">
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════ COUNTDOWN ═══════════════════════════════ -->
+  <section id="countdown-section">
+    <div class="section-header reveal">
+      <span class="section-label">Time Together</span>
+      <h2>Every Moment With You</h2>
+      <p class="section-subtitle">Counting every precious second since we met</p>
+    </div>
+    <div class="countdown-grid reveal">
+      <div class="countdown-item glass">
+        <span class="countdown-value" id="cd-years">0</span>
+        <span class="countdown-label">Years</span>
+      </div>
+      <div class="countdown-item glass">
+        <span class="countdown-value" id="cd-months">0</span>
+        <span class="countdown-label">Months</span>
+      </div>
+      <div class="countdown-item glass">
+        <span class="countdown-value" id="cd-days">0</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-item glass">
+        <span class="countdown-value" id="cd-hours">0</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-item glass">
+        <span class="countdown-value" id="cd-minutes">0</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-item glass">
+        <span class="countdown-value" id="cd-seconds">0</span>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FINAL GRAND SURPRISE ═══════════════════════════════ -->
+  <section id="finale">
+    <canvas id="finale-canvas"></canvas>
+    <div class="finale-content reveal">
+      <div class="finale-badge">🌟 Always & Forever 🌟</div>
+      <h2 class="finale-title">You Are My<br /><em>Greatest Adventure</em> ❤️</h2>
+      <p class="finale-sub">Every day with you is my favourite story.</p>
+      <button class="btn-grand" id="grand-btn">Open My Final Wish 🌸</button>
+    </div>
+    <div class="fireflies" id="fireflies"></div>
+    <div class="lanterns" id="lanterns"></div>
+  </section>
+
+  <!-- ═══════════════════════════════ MODAL: GRAND WISH ═══════════════════════════════ -->
+  <div id="grand-modal" class="modal-overlay">
+    <div class="modal-box glass">
+      <div class="modal-fireworks" id="modal-fireworks"></div>
+      <div class="modal-heart-anim">❤️</div>
+      <p class="modal-message">No matter how many birthdays come and go,<br />my favourite place will always be<br /><strong>beside you.</strong></p>
+      <p class="modal-sub">Happy Birthday, my love. ❤️</p>
+      <button class="btn-primary" id="close-modal">With All My Love 💕</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ MODAL: SECRET HEARTS FOUND ═══════════════════════════════ -->
+  <div id="secret-modal" class="modal-overlay">
+    <div class="modal-box glass">
+      <div class="modal-heart-anim big">💖</div>
+      <h3>You unlocked my heart forever ❤️</h3>
+      <p>You found all 5 hidden hearts — just like you found your way into mine.</p>
+      <button class="btn-primary" id="close-secret">💝 Keep it forever</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ CONFETTI CANVAS ═══════════════════════════════ -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
